@@ -1,7 +1,6 @@
 import type { FlightPlan } from '../../../shared/document';
 import { vec } from '../../../shared/geometry';
 
-export const FUEL_CAPACITY = 95;
 export const STEP = 2;
 export const ARRIVAL_TAIL = 12;
 

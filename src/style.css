@@ -100,3 +100,51 @@ button.primary:hover:not(:disabled) { background: #bdffda; }
   .range-grid { column-gap: 12px; }
 }
 
+
+/* 双推进剂配料台 */
+.tanks-panel .tank-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tank-stack { display: grid; gap: 5px; padding: 7px 8px; border-radius: 5px; background: #1b2426; border: 1px solid #30403d; }
+.tank-stack.left { border-left: 2px solid #6dbad6; }
+.tank-stack.right { border-left: 2px solid #e8be78; }
+.tank-side { font-size: 10px; letter-spacing: .08em; color: #9cb2ac; }
+.tank-row { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: #b6c7c3; }
+.tank-row strong { color: #e3edef; font-variant-numeric: tabular-nums; font-weight: 600; }
+.tank meter { height: 8px; margin: 0; }
+.tank.main meter::-webkit-meter-optimum-value { background: #86d7ae; }
+.tank.aux meter::-webkit-meter-optimum-value { background: #8dc8e0; }
+.tank.low .tank-row strong { color: #f0a892; }
+.offset-meter { margin-top: 10px !important; height: 7px !important; accent-color: #e9b868; }
+.offset-readout { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #a7bab6; flex-wrap: wrap; margin-top: 3px; }
+.offset-readout .warn, .meta.warn { color: #f0a892; }
+.offset-readout .live { color: #a3e3c4; }
+
+/* 取料方案与对比 */
+.mix-hint { margin: 0 0 7px; font-size: 11px; color: #94a9a5; line-height: 1.45; }
+.mix-list { display: grid; gap: 4px; }
+.mix-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 58px 62px; gap: 6px; justify-items: start; text-align: left; min-height: 29px; font-size: 11px; background: #1c2528; border-color: #30403d; padding: 4px 7px; }
+.mix-row.selected { border-color: #86d7ae; background: #213029; }
+.mix-index { color: #a3e3c4; }
+.mix-row .numeric { color: #dfe9e7; }
+.mix-reserve, .mix-offset { color: #9cb2ac; justify-self: end; }
+.mix-final { display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: 11px; color: #a7bab6; }
+.mix-final strong { color: #dfe9e7; font-variant-numeric: tabular-nums; }
+.contrast { margin-top: 10px; border-top: 1px solid #30403d; padding-top: 9px; display: grid; gap: 5px; }
+.contrast-head { display: flex; align-items: center; gap: 6px; font-size: 11px; color: #c8d7d3; }
+.contrast-head svg { color: #e9b868; flex-shrink: 0; }
+.contrast-row { display: grid; gap: 2px; padding: 5px 7px; border-radius: 4px; background: #1b2426; font-size: 11px; color: #a7bab6; }
+.contrast-row.ok { border-left: 2px solid #86d7ae; }
+.contrast-row.bad { border-left: 2px solid #f0a892; }
+.contrast-tag { display: flex; align-items: center; gap: 5px; color: #dfe9e7; }
+.contrast-row.ok .contrast-tag svg { color: #86d7ae; }
+.contrast-row.bad .contrast-tag svg { color: #f0a892; }
+.contrast-why { color: #94a9a5; }
+
+/* 回放四罐读数 */
+.replay-tanks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 0 7px; }
+.replay-tanks span { display: grid; gap: 1px; justify-items: center; padding: 4px 0; background: #1b2426; border-radius: 4px; }
+.replay-tanks small { font-size: 9px; letter-spacing: .06em; color: #8ea4a0; }
+.replay-tanks strong { font-size: 12px; font-variant-numeric: tabular-nums; color: #dfe9e7; }
+.event { align-items: flex-start; }
+.event-label { display: grid; gap: 1px; }
+.event-label em { font-style: normal; color: #8ea4a0; font-size: 10px; }
+.mix-take { margin: 5px 0 0; font-size: 10px; color: #8ea4a0; line-height: 1.5; font-variant-numeric: tabular-nums; }

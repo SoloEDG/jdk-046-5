@@ -3,6 +3,7 @@ import type { ActiveOrder, FlightPlan, Voyage } from '../../../shared/document';
 import { round } from '../../../shared/geometry';
 import { formatTime } from '../../../shared/time';
 import { RESULT_LABEL } from '../../orders';
+import { usableFuel } from '../../propellant';
 import { RangeField } from './RangeField';
 
 interface Props {
@@ -20,7 +21,9 @@ export function PlanPanel({ order, plan, forecast, locked, onPlan, onSuggest, on
   const final = forecast?.frames.at(-1);
   const dock = forecast?.events.find(event => event.kind === 'dock');
   const cost = first && final ? first.fuel - final.fuel : 0;
+  const reserve = first ? usableFuel(first.tanks) : 0;
   const canLaunch = Boolean(order && forecast && !locked);
+  const fallback = forecast?.fallback;
   return <section className="panel plan-panel">
     <div className="panel-head"><h2><SlidersHorizontal size={16} /> 飞船机动</h2>
       <button disabled={!order || locked} onClick={onSuggest}><WandSparkles size={14} /> 推荐方案</button>
@@ -41,7 +44,9 @@ export function PlanPanel({ order, plan, forecast, locked, onPlan, onSuggest, on
       <div className="launch">
         <div aria-live="polite" className="launch-metric">
           <strong>{forecast ? round(cost) + ' u' : '—'}</strong>
-          <span>{forecast ? '预计耗油 · ' + (dock ? formatTime(dock.time) + ' · ' : '') + RESULT_LABEL[forecast.result] : '接单后生成航迹'}</span>
+          <span>{forecast
+            ? `预计耗油 · 可烧 ${round(reserve)} u · ${dock ? formatTime(dock.time) + ' · ' : ''}${RESULT_LABEL[forecast.result]}${fallback ? ' · 单油箱回退' : ''}`
+            : '接单后生成航迹'}</span>
         </div>
         <button className="primary" disabled={!canLaunch} onClick={onLaunch}><Rocket size={17} /> 执行航程</button>
       </div>

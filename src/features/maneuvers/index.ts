@@ -1,4 +1,5 @@
 export { PlanPanel } from './ui/PlanPanel';
-export { FUEL_CAPACITY, INITIAL_PLAN } from './model/constants';
-export { simulateVoyage } from './model/voyage';
-export { choosePlan } from './lib/burns';
+export { INITIAL_PLAN } from './model/constants';
+export { simulateVoyage, resolveDraws } from './model/voyage';
+export { choosePlan, makeBurns, fuelFor } from './lib/burns';
+export { STEP, ARRIVAL_TAIL } from './model/constants';

@@ -2,6 +2,7 @@ import { History, Pause, Play, Rewind } from 'lucide-react';
 import type { Voyage } from '../../../shared/document';
 import { round } from '../../../shared/geometry';
 import { formatTime } from '../../../shared/time';
+import { TANK_IDS, TANK_SHORT, imbalance, totalFuel } from '../../propellant';
 import { sampleVoyage } from '../lib/sample';
 import { startTime, endTime } from '../model/playback';
 import { FlightEvents } from './FlightEvents';
@@ -19,7 +20,7 @@ export function ReplayPanel({ voyage, cursor, playing, locked, onSeek, onPlay }:
   const time = cursor ?? (voyage ? endTime(voyage) : 0);
   const sample = voyage && sampleVoyage(voyage, time);
   return <section className="panel">
-    <div className="panel-head"><h2><History size={16} /> 航程回放</h2><span className="meta">{voyage ? 'FL-' + String(voyage.id).padStart(3, '0') : '无记录'}</span></div>
+    <div className="panel-head"><h2><History size={16} /> 航程回放</h2><span className="meta">{voyage ? 'FL-' + String(voyage.id).padStart(3, '0') + (voyage.fallback ? ' · 单油箱回退' : '') : '无记录'}</span></div>
     <div className="panel-body">
       {voyage && sample ? <>
         <div className="replay-controls">
@@ -32,7 +33,10 @@ export function ReplayPanel({ voyage, cursor, playing, locked, onSeek, onPlay }:
         </div>
         <input disabled={locked} type="range" min={startTime(voyage)} max={endTime(voyage)} step="any" value={time}
           aria-label="回放进度" onChange={event => onSeek(event.currentTarget.valueAsNumber)} />
-        <div className="replay-stats"><span>燃料 <strong>{round(sample.fuel)} u</strong></span><span>船重 <strong>{round(sample.mass)} t</strong></span></div>
+        <div className="replay-stats"><span>燃料 <strong>{round(totalFuel(sample.tanks))} u</strong></span><span>船重 <strong>{round(sample.mass)} t</strong></span><span>偏移 <strong>{round(imbalance(sample.tanks), 2)}</strong></span></div>
+        <div className="replay-tanks" aria-label="四只罐读数">
+          {TANK_IDS.map(id => <span key={id}><small>{TANK_SHORT[id]}</small><strong>{round(sample.tanks[id])}</strong></span>)}
+        </div>
         <fieldset disabled={locked}><FlightEvents events={voyage.events} time={time} onSeek={onSeek} /></fieldset>
       </> : <p className="empty">完成首趟航程后可回看航迹与点火记录。</p>}
     </div>
